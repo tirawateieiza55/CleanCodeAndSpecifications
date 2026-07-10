@@ -12,6 +12,22 @@ public class StringUtils {
         // TODO: ถ้า text เป็น null ให้ throw IllegalArgumentException
         // TODO: วนนับสระ a,e,i,o,u (พิมพ์เล็ก/ใหญ่) แล้ว return
         //       (ใช้ตัวแปร local เท่านั้น = pure function)
-        return 0;
+
+        if (text == null) {
+            throw new IllegalArgumentException();
+        }
+
+        int count = 0 ;
+        for (int i = 0; i < text.length(); i ++){
+            char c = Character.toLowerCase(text.charAt(i));
+
+            if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' || c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') {
+                count ++;
+            }
+
+        }
+        return count;
+
+        
     }
 }
